@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+# GitHub tests, builds and deploys the main branch.
+gh workflow run deploy.yml --ref main
+echo "Started. Follow it with: gh run watch"
