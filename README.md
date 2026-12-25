@@ -11,52 +11,15 @@ iPhone-first cat health tracking PWA.
 - 📱 PWA — add to iPhone home screen for full-screen app experience
 
 ## Storage
-All data currently stored in `localStorage` (browser-local).
-To migrate to Google Drive: replace `storage.js` with a Google Drive API implementation
-using the same exported function signatures. No other files need to change.
+The app keeps the records in `localStorage`, so it works offline. If you sign in with Google, it also syncs them to a private folder in your own Google Drive. `storage.js` does all reads and writes.
 
 ---
 
-## Deploy to cat.joanne.wiki via GitHub Pages
+## Deploy
+A push to `main` runs the tests in GitHub Actions. If they pass, GitHub Pages publishes the app at `cat.joannetca.com`. The domain is in `public/CNAME`.
 
-### 1. Install & build
-```bash
-npm install
-npm run build
-# Output goes to /dist
-```
-
-### 2. Push to GitHub
-```bash
-git init
-git add .
-git commit -m "init"
-gh repo create cat-health-tracker --public --push
-```
-
-### 3. Enable GitHub Pages
-- Go to repo → Settings → Pages
-- Source: `gh-pages` branch  (or use the `dist` folder directly)
-- Or install `gh-pages` package and add to package.json scripts:
-  ```json
-  "deploy": "npm run build && gh-pages -d dist"
-  ```
-  Then: `npm run deploy`
-
-### 4. Point GoDaddy DNS to GitHub Pages
-In GoDaddy DNS settings, add a CNAME record:
-```
-Type:  CNAME
-Name:  cat          (creates cat.joanne.wiki)
-Value: YOUR-GITHUB-USERNAME.github.io
-TTL:   1 hour
-```
-
-In GitHub repo Settings → Pages → Custom domain: enter `cat.joanne.wiki`
-GitHub will auto-provision HTTPS via Let's Encrypt.
-
-### 5. Add to iPhone Home Screen
-Open `https://cat.joanne.wiki` in Safari →
+### Add to iPhone Home Screen
+Open `https://cat.joannetca.com` in Safari →
 Share button → "Add to Home Screen" → Done
 The app opens full-screen, no browser UI.
 
@@ -65,8 +28,8 @@ The app opens full-screen, no browser UI.
 ## Local development
 ```bash
 npm install
-npm run dev
-# Open http://localhost:5173
+npm run dev      # open http://localhost:5173
+scripts/check    # unit tests and build
 ```
 
 ## File structure
@@ -74,7 +37,9 @@ npm run dev
 cat-tracker/
 ├── App.jsx                          # Top-level state & routing
 ├── i18n.js                          # All UI strings (zh + en)
-├── storage.js                       # ← ONLY file to change for Google Drive migration
+├── storage.js                       # All reads and writes: localStorage and sync
+├── drive.js                         # Google Drive requests
+├── auth.js                          # Google sign-in
 ├── utils.js                         # Pure helper functions
 ├── constants.js                     # Colors, type definitions, sample data
 ├── styles/main.css                  # All styles
